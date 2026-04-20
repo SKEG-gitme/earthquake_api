@@ -1,34 +1,28 @@
-# Welcome to My Api
-***
+# Earthquake Node.js API
+
+## Postman Documentation
+https://documenter.getpostman.com/view/54173776/2sBXqDuPpU
 
 ## Task
-The challenge was to build a high-performance, secure REST API for a dataset of over 1,000 volcanoes. 
-The primary hurdles were implementing JWT authentication, providing OpenAPI (Swagger) documentation, and 
-meeting strict performance requirements for large data retrieval.
+The challenge was to build a secure REST API for a dataset of over 1,000 earthquakes. The primary hurdles were implementing JWT authentication, handling real-time data fetching from USGS, and managing port conflicts in a cloud environment.
 
 ## Description
-I developed a Ruby on Rails API using JWT for secure user sessions and Redis for server-side caching. 
-By wrapping the volcano index in a Rails.cache block, I reduced database load and achieved near-instant 
-response times for the 1,000+ record dataset.
+I developed a Node.js/Express API using JWT for secure user sessions. The API fetches over 1,000 live earthquake records from the USGS GeoJSON API. It includes custom middleware for authentication and implements pagination to handle large datasets efficiently.
 
 ## Installation
-Clone & Install: bundle install
+1. **Install Dependencies:**
+   `npm install express axios jsonwebtoken`
 
-Database Setup: bin/rails db:prepare
-
-Start Services: * Start Redis: redis-server --daemonize yes
-
-Start Rails: bin/rails s -p 3001
+2. **Start the Server:**
+   `node server.js`
 
 ## Usage
-Authentication: Send a POST request to /login with credentials to receive a JWT.
+- **Authentication:** Send a POST request to `/api/login` with admin credentials to receive a JWT token.
+- **Public Data:** Access `GET /api/topics?page=1` to view paginated earthquake data (20 per page).
+- **Admin CRUD:** Use the Bearer Token to POST, PUT, or DELETE earthquake records at `/api/topics`.
 
-Data: Use the token to access GET /volcanoes.
-
-Documentation: View the full API specification at [THE_URL]/swagger/swagger.yaml.
-```
-./my_project argument1 argument2
-```
+## Hosting
+Hosted on the Qwasar/DoCode Cloud Environment.
 
 ### The Core Team
 
