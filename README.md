@@ -1,5 +1,9 @@
 # Earthquake Node.js API
 
+# Live Cloud URL
+https://earthquake-api-0ofs.onrender.com
+** Please add an end point:** https://earthquake-api-0ofs.onrender.com/api/topics
+
 ## Postman Documentation
 https://documenter.getpostman.com/view/54173776/2sBXqDuPpU
 
